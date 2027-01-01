@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LarkVault — 飞书 / Lark 知识库本地批量归档与 Obsidian 同步助手</title>
+<style>
+  :root {
+    --ink: #111827;
+    --ink-2: #4b5563;
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --teal: #0d9488;
+    --teal-dark: #0f766e;
+    --amber: #d97706;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 24px; border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+  .logo {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, #14b8a6, #0f766e);
+    color: #fff; display: grid; place-items: center; font-family: ui-monospace, monospace; font-size: 14px;
+  }
+  .nav-links { display: flex; gap: 18px; font-size: 14px; }
+  .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+  .nav-links a:hover { color: var(--teal); }
+  .hero { padding: 56px 0 40px; }
+  .tag {
+    display: inline-block; padding: 4px 10px; border-radius: 999px;
+    background: #f0fdfa; color: var(--teal-dark); border: 1px solid #99f6e4;
+    font-size: 12px; font-weight: 700; margin-bottom: 16px;
+  }
+  h1 { font-size: 38px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .lead { font-size: 17px; color: var(--ink-2); max-width: 680px; margin-bottom: 28px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 15px;
+    text-decoration: none; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-dark); }
+  .btn-secondary { background: var(--ink); color: #fff; }
+  .btn-outline { background: #fff; color: var(--ink); border-color: #d1d5db; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 40px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+  }
+  .card h3 { font-size: 16px; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--ink-2); }
+  .pricing { margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .price-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+  }
+  .price-box.pro { border: 2px solid var(--teal); }
+  .price-val { font-size: 32px; font-weight: 800; margin: 10px 0; }
+  .price-box ul { list-style: none; margin: 14px 0 20px; font-size: 14px; color: var(--ink-2); }
+  .price-box li { padding: 4px 0; }
+  .trust {
+    margin-top: 48px; padding: 20px 24px; border-radius: 12px;
+    background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 14px;
+  }
+  footer {
+    margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--ink-2); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  footer a { color: var(--ink-2); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand"><div class="logo">LV</div><span>LarkVault</span></div>
+      <div class="nav-links">
+        <a href="#features">功能 Features</a>
+        <a href="#pricing">价格 Pricing</a>
+        <a href="privacy.html">隐私政策 Privacy</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <span class="tag">100% 本地运行 · 零服务器 · 支持 Edge &amp; Chrome</span>
+      <h1>把飞书 / Lark 知识库<br />一键同步进 Obsidian 和 AI 知识库</h1>
+      <p class="lead">
+        飞书自带导出只能单篇点击，Markdown 图片链接约 24 小时后就会失效。LarkVault 在浏览器本地批量导出完整目录树、永久保存图片，并支持直写本地 Obsidian 目录增量同步、<code>[[双链]]</code> 自动重写与 NotebookLM 分卷打包。<br />
+        <span style="font-size:14px;color:#6b7280;">Local-first batch archiver for Feishu &amp; Lark with direct Obsidian folder sync, wikilink rewriting, and NotebookLM chunked bundles.</span>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">获取 Pro 激活码（一次买断）</a>
+        <a class="btn btn-outline" href="privacy.html">查看零上传隐私政策</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>1. 本地目录直写 / 增量同步</h3>
+        <p>基于浏览器 File System Access API 直接写入你的 Obsidian Vault 文件夹，绕过内存和 ZIP 大小上限；通过 <code>.larkvault-manifest.json</code> 自动跳过未修改文档，支持断点续传。</p>
+      </div>
+      <div class="card">
+        <h3>2. 图片永久本地化</h3>
+        <p>自动抓取 Markdown 中 24 小时过期的签名图片到 <code>assets/&lt;docId&gt;/</code> 并改写为相对路径，离线备份永久有效。</p>
+      </div>
+      <div class="card">
+        <h3>3. 内部链接重写 + YAML</h3>
+        <p>自动把飞书/Lark 文档之间的互相引用链接重写为 Obsidian <code>[[wikilinks]]</code> 或标准相对 <code>.md</code> 路径，可选注入标题、来源 URL、更新时间等 YAML Frontmatter。</p>
+      </div>
+      <div class="card">
+        <h3>4. NotebookLM / AI 分卷打包</h3>
+        <p>清洗冗余空行并按字符上限自动切分为 <code>AI-Bundle-01.md</code> 等合集包（提供 350k / 80k 预设）与 <code>AI-INDEX.md</code> 总目录，一键投喂大模型。</p>
+      </div>
+    </section>
+
+    <section id="screenshots" class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 32px;">
+      <figure class="card" style="padding: 12px;">
+        <img src="assets/screenshot-1-cn.png" alt="LarkVault 中文界面与批量导出目录树预览" style="width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block;" />
+      </figure>
+      <figure class="card" style="padding: 12px;">
+        <img src="assets/screenshot-2-obsidian-ai.png" alt="LarkVault Obsidian 增量同步与 AI / NotebookLM 合集预览" style="width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block;" />
+      </figure>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <div class="price-box">
+        <h3>Free 免费版</h3>
+        <div class="price-val">¥0 / $0</div>
+        <ul>
+          <li>✓ 单批最多导出 5 篇（ZIP 打包）</li>
+          <li>✓ 完整保留目录结构与图片本地化</li>
+          <li>✓ Markdown / Word / PDF / XLSX 导出</li>
+          <li>✓ 支持当前知识库、共享文件夹、我的云空间与 URL 清单</li>
+        </ul>
+      </div>
+      <div class="price-box pro">
+        <h3>Pro 专业版（一次买断 · 永久有效）</h3>
+        <div class="price-val">¥39 / $12</div>
+        <ul>
+          <li>✓ <strong>不限量</strong>整库批量导出</li>
+          <li>✓ <strong>Obsidian 本地目录直写</strong>与增量跳过未改文档</li>
+          <li>✓ <strong>内部链接重写</strong>为 <code>[[双链]]</code> / 相对路径</li>
+          <li>✓ <strong>YAML Frontmatter</strong> 元数据注入</li>
+          <li>✓ <strong>NotebookLM / RAG</strong> AI 分卷合集打包</li>
+        </ul>
+        <div class="cta-row">
+          <a id="buy-cn" class="btn btn-primary" href="https://github.com/yinmihju-max/larkvault/issues/new?title=LarkVault+Pro+License+%28CN%29" target="_blank" rel="noopener">微信 / 支付宝获取激活码</a>
+          <a id="buy-global" class="btn btn-secondary" href="https://github.com/yinmihju-max/larkvault/issues/new?title=LarkVault+Pro+License+%28Global%29" target="_blank" rel="noopener">Global License (EN)</a>
+        </div>
+        <p style="margin-top: 12px; font-size: 13px; color: var(--ink-2);">
+          获取 <code>LV1-...</code> 离线激活码后：打开飞书 / Lark 页面 → 点击右下角 <strong>LarkVault</strong> → <strong>升级 Pro</strong> → 粘贴激活码即可本地离线永久解锁（零服务器、无需登录账号）。
+        </p>
+      </div>
+    </section>
+
+    <div class="trust">
+      <strong>隐私与安全承诺：</strong>LarkVault 仅声明 <code>storage</code> 权限与飞书/Lark 域名权限，无自建后端服务器、无用户追踪、不读取或上传任何文档内容与 Cookie。授权校验基于浏览器离线 ECDSA P-256 数字签名。
+    </div>
+
+    <footer>
+      <span>© 2027 LarkVault · 非飞书/Lark 官方产品</span>
+      <span><a href="privacy.html">Privacy Policy</a> · <a href="https://github.com/yinmihju-max/larkvault/issues" target="_blank" rel="noopener">Support / 问题反馈</a></span>
+    </footer>
+  </div>
+</body>
+</html>

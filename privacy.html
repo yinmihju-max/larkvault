@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy — LarkVault</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #fafaf9;
+    color: #111827;
+    line-height: 1.75;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 20px 64px;
+  }
+  h1 { font-size: 28px; margin-bottom: 8px; }
+  h2 { font-size: 18px; margin-top: 28px; margin-bottom: 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+  p, li { color: #374151; font-size: 14.5px; }
+  .meta { color: #6b7280; font-size: 13px; margin-bottom: 24px; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 13px; }
+  a { color: #0d9488; }
+</style>
+</head>
+<body>
+  <h1>LarkVault Privacy Policy / 隐私政策</h1>
+  <div class="meta">Effective Date / 生效日期: 2027-01-01 · Version 1.0.0</div>
+
+  <h2>中文说明</h2>
+  <p><strong>LarkVault 是一款 100% 本地运行的浏览器扩展，不设任何开发者自建服务器，不收集、不存储、不传输您的任何个人数据或文档内容。</strong></p>
+  <ul>
+    <li><strong>数据处理方式：</strong>所有知识库目录扫描、文档导出、图片下载、Markdown 链接重写、ZIP 打包与本地文件夹同步均直接在您的浏览器内完成，仅使用您当前浏览器已登录的飞书 / Lark 会话向飞书 / Lark 官方站点发起请求。</li>
+    <li><strong>Cookie 使用说明：</strong>在发起文档导出任务时，扩展仅在页面内存中精确读取名为 <code>_csrf_token</code> 的 Cookie 用于飞书 / Lark 官方导出的 CSRF 安全校验头，不会保存、记录或发送到任何第三方域名。</li>
+    <li><strong>权限说明：</strong>
+      <ul>
+        <li><code>storage</code>：仅用于在您的浏览器本地保存界面语言、导出开关设置、悬浮按钮位置及可选的离线 Pro 激活码。</li>
+        <li><code>https://*.feishu.cn/*</code>、<code>https://*.larksuite.com/*</code>、<code>https://*.larkoffice.com/*</code>：用于在飞书 / Lark 页面注入导出面板并调用其页面接口与下载带签名的临时图片。</li>
+      </ul>
+    </li>
+    <li><strong>离线授权校验：</strong>Pro 激活码使用浏览器原生 Web Crypto（ECDSA P-256 公钥）在本地完成签名校验，无需联网验证。</li>
+    <li><strong>第三方数据共享：</strong>无。我们不出售、不分析、不投放广告，也不向任何第三方传输数据。</li>
+  </ul>
+
+  <h2>English</h2>
+  <p><strong>LarkVault runs 100% locally in your browser. We operate no backend servers and do not collect, store, track, or transmit any user data or document content.</strong></p>
+  <ul>
+    <li><strong>Local Processing:</strong> All wiki/drive scanning, document export, image localization, Markdown link rewriting, ZIP archiving, AI bundling, and local folder syncing run entirely on your device using your existing browser session with Feishu / Lark.</li>
+    <li><strong>CSRF Token Handling:</strong> When creating an export job, the extension reads only the exact <code>_csrf_token</code> cookie in memory to include the required <code>x-csrftoken</code> header for Feishu / Lark's own same-origin export endpoint. It is never stored or sent elsewhere.</li>
+    <li><strong>Permissions Justification:</strong>
+      <ul>
+        <li><code>storage</code>: Stores user preferences (UI language, export switches, trigger button position) and optional offline Pro license key locally.</li>
+        <li><code>host_permissions</code> (<code>*.feishu.cn</code>, <code>*.larksuite.com</code>, <code>*.larkoffice.com</code>): Needed exclusively to render the panel on Feishu / Lark pages, call same-origin export endpoints, and download expiring signed images locally.</li>
+      </ul>
+    </li>
+    <li><strong>Offline License Verification:</strong> Pro license keys are verified locally via Web Crypto ECDSA P-256 signature validation with zero network calls.</li>
+    <li><strong>Data Sharing &amp; Analytics:</strong> None. No telemetry, no analytics SDKs, no remote code execution, and no ads.</li>
+  </ul>
+
+  <h2>Contact / 联系方式</h2>
+  <p>Questions or support: <a href="https://github.com/yinmihju-max/larkvault/issues" target="_blank" rel="noopener">https://github.com/yinmihju-max/larkvault/issues</a></p>
+  <p><a href="index.html">← Back to LarkVault Home</a></p>
+</body>
+</html>
